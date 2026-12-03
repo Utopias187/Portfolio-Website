@@ -203,6 +203,14 @@ export const experience = [
     tags: ["C# / .NET", "Security engineering", "Release engineering"],
   },
   {
+    date: "Sep 2026 – now",
+    role: "Warehouse associate",
+    org: "PrimeFlight Aviation Services",
+    place: "Houston, Texas",
+    note: "Full-time, on-site role handling shipping, receiving, and material handling equipment.",
+    tags: ["Shipping and receiving", "Material handling equipment"],
+  },
+  {
     date: "Jun – Jul 2024",
     role: "Marketing & content intern",
     org: "LokaLingo",
