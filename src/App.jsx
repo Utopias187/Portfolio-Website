@@ -1,43 +1,21 @@
 import { useEffect, useState } from "react"
+import { FiMail, FiGithub, FiLinkedin, FiBriefcase, FiArrowUpRight } from "react-icons/fi"
 import {
-  SiPython,
-  SiJavascript,
-  SiTypescript,
-  SiCplusplus,
-  SiR,
-  SiMysql,
-  SiHtml5,
-  SiReact,
-  SiNextdotjs,
-  SiNodedotjs,
-  SiExpress,
-  SiFastapi,
-  SiTailwindcss,
-  SiPostgresql,
-  SiMongodb,
-  SiPrisma,
-  SiGit,
-  SiGithub,
-  SiVercel,
-  SiRust,
-  SiStreamlit,
-} from "react-icons/si"
-import {
-  FiZap,
-  FiClipboard,
-  FiCpu,
-  FiCode,
-  FiSearch,
-  FiCheckCircle,
-  FiBookOpen,
-  FiMail,
-  FiGithub,
-  FiLinkedin,
-  FiBriefcase,
-} from "react-icons/fi"
-
-const HERO_WORDS = ["BUILDER", "PROGRAMMER", "DEVELOPER", "ENGINEER", "CREATOR"]
-const RESUME_PATH = "/resume.pdf"
+  HERO_WORDS,
+  RESUME_PATH,
+  GITHUB_URL,
+  LINKEDIN_URL,
+  EMAIL,
+  navItems,
+  heroOrbitTools,
+  skillCategories,
+  expertiseTools,
+  projects,
+  stats,
+  education,
+  work,
+  workflow,
+} from "./content"
 
 function SectionHeader({ eyebrow, title, description }) {
   return (
@@ -57,6 +35,133 @@ function SectionHeader({ eyebrow, title, description }) {
   )
 }
 
+function ProjectLinks({ links }) {
+  return (
+    <div className="mt-6 flex flex-wrap gap-5 border-t border-zinc-800 pt-5">
+      {links.map((link) => (
+        <a
+          key={link.href}
+          href={link.href}
+          target="_blank"
+          rel="noreferrer"
+          className="flex items-center gap-1 text-sm font-medium text-zinc-300 transition hover:text-red-300"
+        >
+          {link.label}
+          <FiArrowUpRight aria-hidden="true" />
+        </a>
+      ))}
+    </div>
+  )
+}
+
+function TechTags({ tech }) {
+  return (
+    <div className="mt-4 flex flex-wrap gap-2">
+      {tech.map((item) => (
+        <span
+          key={item}
+          className="rounded-full border border-zinc-800 bg-zinc-950 px-3 py-1 text-xs text-zinc-300"
+        >
+          {item}
+        </span>
+      ))}
+    </div>
+  )
+}
+
+function FeaturedProjectCard({ project }) {
+  return (
+    <article className="group overflow-hidden rounded-3xl border border-red-500/40 bg-zinc-900/90 shadow-[0_0_45px_rgba(220,38,38,0.16)] transition-all duration-300 hover:-translate-y-2 hover:border-red-500/70 lg:col-span-2">
+      <div className="grid lg:grid-cols-[1.15fr_1fr]">
+        <div className="p-8">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="rounded-full bg-red-600 px-4 py-1 text-xs font-semibold uppercase tracking-wide text-white">
+              Featured
+            </span>
+            <span className="flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-300">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
+              {project.status}
+            </span>
+          </div>
+
+          <h3 className="mt-6 text-4xl font-bold tracking-tight">{project.title}</h3>
+
+          <p className="mt-4 text-lg leading-8 text-zinc-300">{project.description}</p>
+
+          <p className="mt-4 leading-7 text-zinc-400">{project.scope}</p>
+
+          <TechTags tech={project.tech} />
+          <ProjectLinks links={project.links} />
+        </div>
+
+        <div className="relative border-t border-zinc-800 bg-zinc-950/80 p-8 lg:border-l lg:border-t-0">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(220,38,38,0.22),transparent_55%)]" />
+
+          <div className="relative font-mono text-sm">
+            <div className="flex gap-2">
+              <span className="h-3 w-3 rounded-full bg-red-500/70" />
+              <span className="h-3 w-3 rounded-full bg-yellow-500/70" />
+              <span className="h-3 w-3 rounded-full bg-green-500/70" />
+            </div>
+
+            <p className="mt-6 text-zinc-500">$ utoaegis --highlights</p>
+
+            <ul className="mt-4 space-y-3">
+              {project.highlights.map((item) => (
+                <li key={item} className="flex gap-3 text-zinc-300">
+                  <span className="text-red-400">▸</span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+            <p className="mt-6 text-zinc-500">
+              <span className="text-emerald-400">✓</span> observe-only by default · never executes scanned files
+            </p>
+          </div>
+        </div>
+      </div>
+    </article>
+  )
+}
+
+function ProjectCard({ project }) {
+  return (
+    <article className="group overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900/90 shadow-2xl transition-all duration-300 hover:-translate-y-2 hover:border-red-500/70 hover:shadow-[0_0_35px_rgba(220,38,38,0.18)]">
+      <div className="relative h-40 overflow-hidden bg-zinc-950 md:h-48">
+        <div className="flex h-full items-center justify-center bg-[radial-gradient(circle_at_center,rgba(220,38,38,0.28),transparent_40%)]">
+          <p className="px-6 text-center text-3xl font-bold text-zinc-700 transition duration-500 group-hover:text-zinc-500">
+            {project.title}
+          </p>
+        </div>
+
+        <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/30 to-transparent" />
+      </div>
+
+      <div className="p-6">
+        <h3 className="text-2xl font-bold">{project.title}</h3>
+
+        <p className="mt-3 leading-7 text-zinc-300">{project.description}</p>
+
+        <div className="mt-5 flex flex-wrap gap-2">
+          <span className="rounded-full bg-red-600 px-4 py-1 text-xs font-semibold uppercase tracking-wide text-white">
+            Scope
+          </span>
+
+          <span className="rounded-full bg-zinc-800 px-4 py-1 text-xs font-semibold uppercase tracking-wide text-zinc-300">
+            Tech
+          </span>
+        </div>
+
+        <p className="mt-4 leading-7 text-zinc-400">{project.scope}</p>
+
+        <TechTags tech={project.tech} />
+        <ProjectLinks links={project.links} />
+      </div>
+    </article>
+  )
+}
+
 function App() {
   const [activeSkillCategory, setActiveSkillCategory] = useState("foundations")
   const [activeHeroWord, setActiveHeroWord] = useState(0)
@@ -69,244 +174,6 @@ function App() {
     return () => clearInterval(interval)
   }, [])
 
-  const navItems = [
-    ["Projects", "#projects"],
-    ["Expertise", "#expertise"],
-    ["Skills", "#skills"],
-    ["Persona", "#about"],
-    ["Experience", "#education"],
-    ["Contact", "#contact"],
-  ]
-
-  const heroOrbitTools = [
-    {
-      name: "React",
-      icon: SiReact,
-      position: "left-1/2 top-[2%] -translate-x-1/2",
-      color: "text-cyan-400",
-    },
-    {
-      name: "Python",
-      icon: SiPython,
-      position: "right-[8%] top-[55%]",
-      color: "text-blue-400",
-    },
-    {
-      name: "Tailwind",
-      icon: SiTailwindcss,
-      position: "left-[6%] top-[38%]",
-      color: "text-cyan-400",
-    },
-    {
-      name: "Node.js",
-      icon: SiNodedotjs,
-      position: "left-[7%] bottom-[22%]",
-      color: "text-green-400",
-    },
-    {
-      name: "Git",
-      icon: SiGit,
-      position: "left-1/2 bottom-[2%] -translate-x-1/2",
-      color: "text-orange-400",
-    },
-    {
-      name: "Rust",
-      icon: SiRust,
-      position: "right-[22%] bottom-[16%]",
-      color: "text-orange-400",
-    },
-    {
-      name: "TypeScript",
-      icon: SiTypescript,
-      position: "right-[5%] top-[30%]",
-      color: "text-blue-400",
-    },
-  ]
-
-  const skillCategories = {
-    foundations: {
-      label: "Foundations",
-      title: "Programming Foundations",
-      description:
-        "Core concepts that underpin everything — applied across problem-solving, development, and system design.",
-      skills: [
-        "Object-Oriented Programming",
-        "Data Structures",
-        "Algorithms",
-        "Complexity Analysis",
-        "Linear Algebra",
-        "Probability & Statistics",
-        "Numerical Methods",
-        "Computer Organization",
-      ],
-    },
-    languages: {
-      label: "Languages",
-      title: "Languages & Frameworks",
-      description:
-        "Languages and frameworks used across data work, backend logic, and frontend interfaces.",
-      skills: [
-        { name: "Python", icon: SiPython, color: "text-blue-400" },
-        { name: "JavaScript", icon: SiJavascript, color: "text-yellow-400" },
-        { name: "TypeScript", icon: SiTypescript, color: "text-blue-500" },
-        { name: "C++", icon: SiCplusplus, color: "text-blue-400" },
-        { name: "R", icon: SiR, color: "text-sky-400" },
-        { name: "SQL", icon: SiMysql, color: "text-cyan-300" },
-        { name: "HTML / CSS", icon: SiHtml5, color: "text-orange-400" },
-        { name: "React", icon: SiReact, color: "text-cyan-400" },
-        { name: "Next.js", icon: SiNextdotjs, color: "text-white" },
-        { name: "Node.js", icon: SiNodedotjs, color: "text-green-400" },
-        { name: "Express.js", icon: SiExpress, color: "text-zinc-300" },
-        { name: "FastAPI", icon: SiFastapi, color: "text-emerald-400" },
-        { name: "TailwindCSS", icon: SiTailwindcss, color: "text-cyan-400" },
-        { name: "PostgreSQL", icon: SiPostgresql, color: "text-blue-400" },
-        { name: "MongoDB", icon: SiMongodb, color: "text-green-400" },
-        { name: "Prisma ORM", icon: SiPrisma, color: "text-zinc-200" },
-      ],
-    },
-    ai: {
-      label: "AI / ML",
-      title: "AI & Machine Learning",
-      description:
-        "Tools and concepts I use for AI-focused projects, data processing, and intelligent applications.",
-      skills: [
-        "Machine Learning",
-        "NLP",
-        "FastAPI",
-        "Streamlit",
-        "Data Processing",
-        "Model Evaluation",
-        "Prompt Engineering",
-        "AI Tooling",
-      ],
-    },
-    tools: {
-      label: "Tools",
-      title: "Developer Tools",
-      description:
-        "Tools and frameworks I use to design, build, test, deploy, and maintain software projects.",
-      skills: [
-        { name: "Git", icon: SiGit, color: "text-orange-500" },
-        { name: "GitHub", icon: SiGithub, color: "text-zinc-200" },
-        { name: "Vercel", icon: SiVercel, color: "text-white" },
-        { name: "React", icon: SiReact, color: "text-cyan-400" },
-        { name: "Tailwind CSS", icon: SiTailwindcss, color: "text-cyan-400" },
-        { name: "Node.js", icon: SiNodedotjs, color: "text-green-400" },
-        { name: "Express", icon: SiExpress, color: "text-zinc-300" },
-        { name: "MongoDB", icon: SiMongodb, color: "text-green-400" },
-        { name: "FastAPI", icon: SiFastapi, color: "text-emerald-400" },
-        { name: "Streamlit", icon: SiStreamlit, color: "text-red-400" },
-        { name: "Rust", icon: SiRust, color: "text-orange-400" },
-      ],
-    },
-  }
-
-  const expertiseTools = [
-    { name: "React", position: "left-[58%] top-[17%]", accent: "border-cyan-500/50 text-cyan-300" },
-    { name: "Python", position: "left-[60%] top-[72%]", accent: "border-blue-500/50 text-blue-300" },
-    { name: "Git", position: "left-[23%] top-[72%]", accent: "border-orange-500/50 text-orange-300" },
-    { name: "MongoDB", position: "left-[18%] top-[38%]", accent: "border-green-500/50 text-green-300" },
-    { name: "FastAPI", position: "left-[24%] top-[25%]", accent: "border-emerald-500/50 text-emerald-300" },
-    { name: "GitHub", position: "left-[72%] top-[30%]", accent: "border-zinc-500/50 text-zinc-200" },
-    { name: "Node.js", position: "left-[74%] top-[45%]", accent: "border-green-500/50 text-green-300" },
-    { name: "Express", position: "left-[37%] top-[47%]", accent: "border-zinc-500/50 text-zinc-300" },
-    { name: "JavaScript", position: "left-[39%] top-[62%]", accent: "border-yellow-500/50 text-yellow-300" },
-    { name: "Rust", position: "left-[61%] top-[28%]", accent: "border-orange-500/50 text-orange-300" },
-    { name: "Tailwind", position: "left-[66%] top-[40%]", accent: "border-cyan-500/50 text-cyan-300" },
-    { name: "Vercel", position: "left-[30%] top-[18%]", accent: "border-zinc-500/50 text-zinc-300" },
-    { name: "SQL", position: "left-[36%] top-[56%]", accent: "border-blue-500/50 text-blue-300" },
-    { name: "C / C++", position: "left-[27%] top-[58%]", accent: "border-indigo-500/50 text-indigo-300" },
-    { name: "AI Tools", position: "left-[58%] top-[61%]", accent: "border-red-500/50 text-red-300" },
-  ]
-
-  const projects = [
-    {
-      title: "NetCapRisk",
-      description:
-        "Python CLI tool that models network throughput, detects bottlenecks, and flags low-headroom risk points as traffic scales.",
-      scope:
-        "Built to help identify capacity issues, traffic limits, and infrastructure risk points through command-line analysis.",
-      tech: ["Python", "Networking", "CLI"],
-      github: "https://github.com/Utopias187/NetCapRisk",
-    },
-    {
-      title: "PII Redaction - Redactify",
-      description:
-        "Local PII redaction tool using regex, NLP, PDF processing, Streamlit, and FastAPI.",
-      scope:
-        "Designed to detect and redact sensitive information from documents while keeping processing local and privacy-focused.",
-      tech: ["Python", "FastAPI", "Streamlit", "NLP"],
-      github: "https://github.com/Utopias187/PII-Redaction-Redactify",
-    },
-    {
-      title: "File Hash Scanner",
-      description:
-        "Cybersecurity CLI tool that scans files, computes hashes, and checks them against known signatures.",
-      scope:
-        "Focused on file integrity, hash verification, and basic security scanning through a lightweight CLI workflow.",
-      tech: ["Rust", "Cybersecurity", "Hashing"],
-      github: "https://github.com/Utopias187/File_hash_scanner",
-    },
-    {
-      title: "E-commerce Website",
-      description:
-        "Full-stack e-commerce platform with authentication, product management, checkout, and admin features.",
-      scope:
-        "Created as a full-stack shopping platform with user flows, backend routes, database storage, and admin features.",
-      tech: ["React", "Node", "Express", "MongoDB"],
-      github: "https://github.com/Utopias187/E-commerce-Website-project",
-    },
-  ]
-
-  const stats = [
-    { value: "13+", label: "GitHub Repositories" },
-    { value: "5+", label: "Featured Projects" },
-    { value: "4+", label: "Core Focus Areas" },
-    { value: "TTU", label: "Computer Science" },
-  ]
-
-  const education = [
-    {
-      year: "2021 – 2026",
-      school: "Texas Tech University",
-      degree: "Bachelor of Science",
-      field: "Computer Science",
-      detail: "Minor in Mathematics",
-      location: "Lubbock, Texas",
-      image: "/ttu-campus.jpg",
-    },
-  ]
-
-  const work = [
-    {
-      date: "Jun 2024 – Jul 2024",
-      role: "Marketing & Content Creation Intern",
-      company: "LokaLingo",
-      location: "Tokyo, Japan",
-      description:
-        "Created and curated social media content, assisted with content strategy, blog posts, newsletters, and audience research.",
-      tags: ["Content Strategy", "Marketing", "Research", "Communication"],
-    },
-    {
-      date: "Oct 2023 – Feb 2024",
-      role: "Student Services",
-      company: "Texas Tech Hospitality",
-      location: "Lubbock, Texas",
-      description:
-        "Delivered customer service in a fast-paced environment while resolving guest issues, maintaining service quality, and supporting health and safety procedures.",
-      tags: ["Customer Service", "Operations", "Communication", "Teamwork"],
-    },
-  ]
-
-  const workflow = [
-    { label: "Idea", icon: FiZap, color: "text-yellow-400", border: "border-yellow-500/40", bg: "bg-yellow-500/10" },
-    { label: "Plan", icon: FiClipboard, color: "text-orange-400", border: "border-orange-500/40", bg: "bg-orange-500/10" },
-    { label: "AI Help", icon: FiCpu, color: "text-purple-400", border: "border-purple-500/40", bg: "bg-purple-500/10" },
-    { label: "Code", icon: FiCode, color: "text-cyan-400", border: "border-cyan-500/40", bg: "bg-cyan-500/10" },
-    { label: "Review", icon: FiSearch, color: "text-pink-400", border: "border-pink-500/40", bg: "bg-pink-500/10" },
-    { label: "Test", icon: FiCheckCircle, color: "text-red-400", border: "border-red-500/40", bg: "bg-red-500/10" },
-    { label: "Learn", icon: FiBookOpen, color: "text-zinc-300", border: "border-zinc-600/60", bg: "bg-zinc-800/40" },
-  ]
 
   return (
     <main className="min-h-screen overflow-hidden bg-zinc-950 bg-[radial-gradient(circle_at_top_left,rgba(220,38,38,0.18),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(127,29,29,0.2),transparent_35%)] text-white">
@@ -397,8 +264,15 @@ function App() {
             </div>
 
             <p className="mx-auto mt-8 max-w-2xl text-lg leading-8 text-zinc-400">
-              I build practical tools that solve real problems — from network
-              risk analyzers and file scanners to full-stack web applications.
+              I build practical tools that solve real problems — most recently{" "}
+              <a
+                href="#projects"
+                className="text-red-300 underline decoration-red-500/40 underline-offset-4 transition hover:text-red-200"
+              >
+                UtoAegis
+              </a>
+              , a Windows endpoint-security platform in C#/.NET, alongside
+              quantum optimization, privacy tools, and full-stack apps.
             </p>
 
             <div className="mt-10 flex flex-wrap justify-center gap-4">
@@ -419,7 +293,7 @@ function App() {
               </a>
 
               <a
-                href="https://github.com/Utopias187"
+                href={GITHUB_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="rounded-full border border-zinc-700 bg-zinc-900/70 px-6 py-3 font-medium text-zinc-200 transition hover:-translate-y-1 hover:border-red-500/60 hover:text-white"
@@ -557,66 +431,13 @@ function App() {
           />
 
           <div className="mt-14 grid gap-8 lg:grid-cols-2">
-            {projects.map((project) => (
-              <article
-                key={project.title}
-                className="group overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900/90 shadow-2xl transition-all duration-300 hover:-translate-y-2 hover:border-red-500/70 hover:shadow-[0_0_35px_rgba(220,38,38,0.18)]"
-              >
-                <div className="relative h-56 overflow-hidden bg-zinc-950 md:h-64">
-                  <div className="flex h-full items-center justify-center bg-[radial-gradient(circle_at_center,rgba(220,38,38,0.28),transparent_40%)]">
-                    <p className="px-6 text-center text-3xl font-bold text-zinc-700">
-                      {project.title}
-                    </p>
-                  </div>
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/30 to-transparent" />
-                </div>
-
-                <div className="p-6">
-                  <h3 className="text-2xl font-bold">{project.title}</h3>
-
-                  <p className="mt-3 leading-7 text-zinc-300">
-                    {project.description}
-                  </p>
-
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    <span className="rounded-full bg-red-600 px-4 py-1 text-xs font-semibold uppercase tracking-wide text-white">
-                      Scope
-                    </span>
-
-                    <span className="rounded-full bg-zinc-800 px-4 py-1 text-xs font-semibold uppercase tracking-wide text-zinc-300">
-                      Tech
-                    </span>
-                  </div>
-
-                  <p className="mt-4 leading-7 text-zinc-400">
-                    {project.scope}
-                  </p>
-
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {project.tech.map((item) => (
-                      <span
-                        key={item}
-                        className="rounded-full border border-zinc-800 bg-zinc-950 px-3 py-1 text-xs text-zinc-300"
-                      >
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="mt-6 border-t border-zinc-800 pt-5">
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-sm font-medium text-zinc-300 transition hover:text-red-300"
-                    >
-                      Code ↗
-                    </a>
-                  </div>
-                </div>
-              </article>
-            ))}
+            {projects.map((project) =>
+              project.featured ? (
+                <FeaturedProjectCard key={project.title} project={project} />
+              ) : (
+                <ProjectCard key={project.title} project={project} />
+              ),
+            )}
           </div>
         </section>
 
@@ -752,8 +573,8 @@ function App() {
             Experience
           </h2>
 
-          <div className="mt-16 grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
-            <div>
+          <div className="mt-16 grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-start">
+            <div className="lg:sticky lg:top-32">
               {education.map((item) => (
                 <div key={item.school}>
                   <div className="flex gap-5">
@@ -896,7 +717,7 @@ function App() {
 
             <div className="mt-6 flex flex-wrap gap-4">
               <a
-                href="mailto:itzchoas@gmail.com"
+                href={`mailto:${EMAIL}`}
                 className="flex items-center gap-2 rounded-full border border-red-500/40 bg-red-500/10 px-5 py-3 text-sm font-medium text-red-300 transition hover:-translate-y-1 hover:bg-red-500/20 hover:shadow-[0_0_25px_rgba(220,38,38,0.25)]"
               >
                 <FiMail />
@@ -904,7 +725,7 @@ function App() {
               </a>
 
               <a
-                href="https://github.com/Utopias187"
+                href={GITHUB_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-2 rounded-full border border-zinc-700 bg-zinc-800/60 px-5 py-3 text-sm font-medium text-zinc-300 transition hover:-translate-y-1 hover:border-zinc-500 hover:text-white"
@@ -914,7 +735,7 @@ function App() {
               </a>
 
               <a
-                href="https://www.linkedin.com/in/francisco-jaimes-56431a238/"
+                href={LINKEDIN_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-2 rounded-full border border-blue-500/40 bg-blue-500/10 px-5 py-3 text-sm font-medium text-blue-300 transition hover:-translate-y-1 hover:bg-blue-500/20"
