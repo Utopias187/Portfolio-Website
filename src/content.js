@@ -41,7 +41,7 @@ import {
 export const HERO_WORDS = ["BUILDER", "PROGRAMMER", "DEVELOPER", "ENGINEER", "CREATOR"]
 export const RESUME_PATH = "/resume.pdf"
 export const GITHUB_URL = "https://github.com/Utopias187"
-export const LINKEDIN_URL = "https://www.linkedin.com/in/francisco-jaimes-56431a238/"
+export const LINKEDIN_URL = "https://www.linkedin.com/in/frjaimes/"
 export const EMAIL = "itzchoas@gmail.com"
 
 export const navItems = [
