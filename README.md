@@ -1,28 +1,27 @@
 # Francisco Jaimes — Portfolio
 
-Personal portfolio of Francisco Jaimes, a security-minded software engineer and Texas Tech
-Computer Science graduate building across cybersecurity, AI, and full-stack development.
+Personal portfolio of Francisco Jaimes, a software engineer in Houston and a Texas Tech
+computer science graduate.
 
 **Live site:** [franciscojaimesportfolio.vercel.app](https://franciscojaimesportfolio.vercel.app)
 
 ## What's on the site
 
-- **Selected Works** — project cards led by [UtoAegis](https://uto-aegis.vercel.app), a Windows
-  endpoint-security platform in C#/.NET 10, followed by a quantum portfolio optimizer
-  (Qiskit/QAOA), a local PII redaction tool, a Rust file hash scanner, a network capacity risk
-  CLI, a full-stack e-commerce store, and a C task manager
-- **Technical Expertise** — a visual map of the languages and tools I use
-- **Skills** — tabbed view of foundations, security engineering, languages and frameworks,
-  AI/quantum, and developer tools
-- **About & Experience** — background, education, and work history
-- **Contact** — workflow overview plus email, GitHub, and LinkedIn links
-- **Resume** — downloadable PDF at [`/resume.pdf`](https://franciscojaimesportfolio.vercel.app/resume.pdf)
+A single page with a short intro, then:
+
+- **Work**: projects, newest first, led by [UtoAegis](https://uto-aegis.vercel.app), a Windows
+  endpoint-security product in C#/.NET 10. Then a QAOA portfolio optimizer, a Rust file hash
+  scanner, a C task manager, a network capacity model, an e-commerce store, and a local PII redactor
+- **Experience**: work and education
+- **Skills**: languages, frameworks, data, and security
+- **Contact**: email, GitHub, and LinkedIn
+- **Resume**: PDF at [`/resume.pdf`](https://franciscojaimesportfolio.vercel.app/resume.pdf)
 
 ## Tech stack
 
 - [React 19](https://react.dev) with [Vite](https://vite.dev)
 - [Tailwind CSS 4](https://tailwindcss.com) via `@tailwindcss/vite`
-- [React Icons](https://react-icons.github.io/react-icons/) for tech and UI icons
+- [IBM Plex Sans and Mono](https://www.ibm.com/plex/), self-hosted via Fontsource
 - Deployed on [Vercel](https://vercel.com); every push to `main` redeploys the live site
 
 ## Project structure
@@ -40,10 +39,9 @@ index.html         Page shell with SEO and social preview meta tags
 Site text and data live in [`src/content.js`](src/content.js), so most updates don't touch
 the layout:
 
-- **Add a project:** append an object to `projects` with `title`, `description`, `scope`,
-  `tech`, and `links`. Set `featured: true` (plus `status` and `highlights`) to show it as the
-  full-width card.
-- **Skills, experience, stats:** edit `skillCategories`, `work`, `education`, or `stats`.
+- **Add a project:** add an object to `projects` with `title`, `date`, `summary` (a list of
+  paragraphs), `stack`, and `links`. Set `current: true` for ongoing work.
+- **Intro, experience, skills:** edit `intro`, `experience`, or `skills`.
 - **Resume:** replace `public/resume.pdf` and `public/Francisco_Jaimes_Resume.pdf`.
 
 ## Running locally
