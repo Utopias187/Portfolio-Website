@@ -4,7 +4,7 @@ export const site = {
   name: "Francisco Jaimes",
   role: "Software engineer",
   location: "Houston, Texas",
-  email: "itzchoas@gmail.com",
+  email: "frjaimes187@gmail.com",
   github: "https://github.com/Utopias187",
   linkedin: "https://www.linkedin.com/in/frjaimes/",
   resume: "/resume.pdf",
