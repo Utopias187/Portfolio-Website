@@ -7,13 +7,15 @@ computer science graduate.
 
 ## What's on the site
 
-A single page with a short intro, then:
+A single page with a short intro and a few numbers at a glance, then:
 
+- **About**: background, what I focus on, and where I'm based
 - **Work**: projects, newest first, led by [UtoAegis](https://uto-aegis.vercel.app), a Windows
   endpoint-security product in C#/.NET 10. Then a QAOA portfolio optimizer, a Rust file hash
   scanner, a C task manager, a network capacity model, an e-commerce store, and a local PII redactor
-- **Experience**: work and education
-- **Skills**: languages, frameworks, data, and security
+- **Skills**: security, languages, frameworks, data, AI and quantum, foundations, and tools
+- **Experience**: education and work history
+- **How I work**: the steps I follow on a project
 - **Contact**: email, GitHub, and LinkedIn
 - **Resume**: PDF at [`/resume.pdf`](https://franciscojaimesportfolio.vercel.app/resume.pdf)
 
@@ -40,8 +42,10 @@ Site text and data live in [`src/content.js`](src/content.js), so most updates d
 the layout:
 
 - **Add a project:** add an object to `projects` with `title`, `date`, `summary` (a list of
-  paragraphs), `stack`, and `links`. Set `current: true` for ongoing work.
-- **Intro, experience, skills:** edit `intro`, `experience`, or `skills`.
+  paragraphs), `tech`, and `links`. Add `highlights` for a bullet list and `current: true`
+  for ongoing work.
+- **Everything else:** edit `intro`, `stats`, `about`, `skills`, `education`, `experience`,
+  or `workflow`.
 - **Resume:** replace `public/resume.pdf` and `public/Francisco_Jaimes_Resume.pdf`.
 
 ## Running locally
