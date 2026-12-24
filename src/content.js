@@ -75,7 +75,7 @@ export const projects = [
     current: true,
     summary: [
       "Endpoint security for Windows, built over 20 milestones. It hashes and signature-matches files without ever running them, quarantines what it finds, and only accepts threat updates that are signed and newer than what it already has.",
-      "The current version's code is private; the showcase repo walks through the architecture, and the product site documents what it does and doesn't do.",
+      "The current version's code is private, but two earlier milestones are public, with their tests. The showcase repo walks through the architecture, and the product site documents what it does and doesn't do.",
     ],
     highlights: [
       "Streaming SHA-256 hashing against a versioned SQLite reputation store, plus exact-byte signature matching",
@@ -88,6 +88,8 @@ export const projects = [
     links: [
       { label: "Website", href: "https://uto-aegis.vercel.app" },
       { label: "Showcase", href: "https://github.com/Utopias187/UtoAegis-Showcase" },
+      { label: "Risk scoring code", href: "https://github.com/Utopias187/UtoAegis-Explainable-Risk-Scoring" },
+      { label: "Behavioral detection code", href: "https://github.com/Utopias187/UtoAegis-Behavioral-Detection" },
     ],
   },
   {
