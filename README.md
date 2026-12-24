@@ -10,7 +10,8 @@ computer science graduate.
 A single page with a short intro and a few numbers at a glance, then:
 
 - **About**: background, what I focus on, and where I'm based
-- **Work**: projects, newest first, led by [UtoAegis](https://uto-aegis.vercel.app), a Windows
+- **Work**: projects, newest first, led by [UtoFinance](https://utofinance.vercel.app), a budgeting
+  app with a Rust engine, and [UtoAegis](https://uto-aegis.vercel.app), a Windows
   endpoint-security product in C#/.NET 10. Then a QAOA portfolio optimizer, a Rust file hash
   scanner, a C task manager, a network capacity model, an e-commerce store, and a local PII redactor
 - **Skills**: security, languages, frameworks, data, AI and quantum, foundations, and tools

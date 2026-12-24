@@ -13,8 +13,8 @@ export const site = {
 
 export const intro = [
   "I'm a software engineer in Houston. I finished my computer science degree, with a minor in math, at Texas Tech in 2026.",
-  "Most of my time right now goes into UtoAegis, an endpoint-security product for Windows that I'm writing in C# on .NET 10. Before that I built smaller things: a PII redactor, a file hash scanner in Rust, a network capacity model, and a QAOA experiment in Qiskit.",
-  "I'm looking for software and security engineering roles in Texas or remote.",
+  "Most of my time right now goes into UtoAegis, an endpoint-security product for Windows that I'm writing in C# on .NET 10. I also built and launched UtoFinance, a budgeting app that does its math in Rust. Before that I built smaller things: an online store, a PII redactor, a file hash scanner in Rust, a network capacity model, and a QAOA experiment in Qiskit.",
+  "I'm looking for software and security engineering roles anywhere in the US, or remote.",
 ]
 
 export const navItems = [
@@ -26,9 +26,9 @@ export const navItems = [
 ]
 
 export const stats = [
-  ["18", "public GitHub repos"],
-  ["7", "projects on this page"],
-  ["20", "UtoAegis milestones"],
+  ["8", "projects on this page"],
+  ["180+", "automated tests in UtoFinance"],
+  ["450+", "automated tests in UtoAegis"],
   ["2026", "Texas Tech CS grad"],
 ]
 
@@ -53,12 +53,29 @@ export const about = {
 // Newest first. `current: true` marks ongoing work; `highlights` adds a bullet list.
 export const projects = [
   {
+    title: "UtoFinance",
+    date: "Dec 2026",
+    summary: [
+      "A budgeting and financial planning web app. It turns income, bills, savings goals and investments into one monthly plan, then lets you test what-if scenarios. It's live and free to try.",
+    ],
+    highlights: [
+      "Calculation engine in Rust, compiled to WebAssembly, using exact decimal arithmetic instead of floating point",
+      "Keeps your data on your own device and works offline, with optional cloud sync on PostgreSQL",
+      "180+ automated tests run on every pull request, with accessibility checks on all 10 pages",
+    ],
+    tech: ["TypeScript", "React", "Next.js", "Rust", "WebAssembly", "PostgreSQL"],
+    links: [
+      { label: "Live app", href: "https://utofinance.vercel.app" },
+      { label: "Code", href: "https://github.com/Utopias187/utofinance" },
+    ],
+  },
+  {
     title: "UtoAegis",
     date: "Oct 2026 – now",
     current: true,
     summary: [
       "Endpoint security for Windows, built over 20 milestones. It hashes and signature-matches files without ever running them, quarantines what it finds, and only accepts threat updates that are signed and newer than what it already has.",
-      "The code is private; the showcase repo walks through the architecture, and the product site documents what it does and doesn't do.",
+      "The current version's code is private; the showcase repo walks through the architecture, and the product site documents what it does and doesn't do.",
     ],
     highlights: [
       "Streaming SHA-256 hashing against a versioned SQLite reputation store, plus exact-byte signature matching",
@@ -116,10 +133,10 @@ export const projects = [
     title: "E-commerce store",
     date: "Feb 2026",
     summary: [
-      "A full-stack store with accounts, product browsing, a cart, admin tools and Stripe checkout.",
-      "React on the front end, a Node/Express API behind it, and MongoDB for products, users and orders.",
+      "A full-stack store with accounts, product search, a cart, order history, an admin dashboard and Stripe checkout.",
+      "The server works out every price itself and checks with Stripe before marking an order paid, so nobody can change what they owe from the browser. 62 automated tests cover the site and its documented API.",
     ],
-    tech: ["React", "Node", "Express", "MongoDB", "Stripe"],
+    tech: ["JavaScript", "React", "Node.js", "Express", "MongoDB", "Stripe"],
     links: [{ label: "Code", href: "https://github.com/Utopias187/E-commerce-Website-project" }],
   },
   {
@@ -152,7 +169,7 @@ export const skills = [
   },
   {
     group: "Languages",
-    items: ["C#", "Python", "Rust", "C", "C++", "JavaScript", "TypeScript", "R", "SQL", "HTML / CSS"],
+    items: ["C#", "TypeScript", "JavaScript", "Python", "Rust", "C", "SQL", "PowerShell", "HTML / CSS"],
   },
   {
     group: "Frameworks",
@@ -160,11 +177,11 @@ export const skills = [
   },
   {
     group: "Data",
-    items: ["SQLite", "PostgreSQL", "MongoDB", "Prisma"],
+    items: ["SQLite", "PostgreSQL", "MongoDB"],
   },
   {
     group: "AI and quantum",
-    items: ["Machine learning", "NLP with spaCy", "QAOA", "Qiskit", "Model evaluation", "Prompt engineering"],
+    items: ["AI coding tools", "NLP with spaCy", "QAOA", "Qiskit"],
   },
   {
     group: "Foundations",
@@ -181,7 +198,7 @@ export const skills = [
   },
   {
     group: "Tools",
-    items: ["Git", "GitHub", "Linux", "VS Code", "Jupyter", "Vercel"],
+    items: ["Git", "GitHub Actions", "Playwright", "Vitest", "MSTest", "Linux", "VS Code", "Jupyter", "Vercel"],
   },
 ]
 
