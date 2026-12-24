@@ -26,7 +26,7 @@ export const navItems = [
 ]
 
 export const stats = [
-  ["8", "projects on this page"],
+  ["62", "automated tests in the online store"],
   ["180+", "automated tests in UtoFinance"],
   ["450+", "automated tests in UtoAegis"],
   ["2026", "Texas Tech CS grad"],
@@ -50,11 +50,12 @@ export const about = {
   },
 }
 
-// Newest first. `current: true` marks ongoing work; `highlights` adds a bullet list.
+// Strongest first. `current: true` marks ongoing work; `highlights` adds a bullet list; `image` adds a screenshot.
 export const projects = [
   {
     title: "UtoFinance",
     date: "Dec 2026",
+    image: { src: "/projects/utofinance.webp", alt: "UtoFinance dashboard with sample data: monthly totals, a cash flow chart and budgeting tips" },
     summary: [
       "A budgeting and financial planning web app. It turns income, bills, savings goals and investments into one monthly plan, then lets you test what-if scenarios. It's live and free to try.",
     ],
@@ -93,47 +94,9 @@ export const projects = [
     ],
   },
   {
-    title: "Quantum portfolio optimizer",
-    date: "May 2026",
-    summary: [
-      "A small portfolio-selection problem written as a QUBO, solved with QAOA in Qiskit, and checked against a brute-force search.",
-      "Builds the QUBO from sample asset returns and risk, runs it on Qiskit's simulator, and compares the quantum answer with the exact classical one.",
-    ],
-    tech: ["Python", "Qiskit", "QAOA", "Jupyter"],
-    links: [{ label: "Code", href: "https://github.com/Utopias187/Quantum-portfolio-optimizer" }],
-  },
-  {
-    title: "File hash scanner",
-    date: "Apr 2026",
-    summary: [
-      "A Rust CLI that walks files and folders, computes SHA-256, SHA-1 and MD5, and matches them against a signature list.",
-      "Handles missing files, bad input, and unsupported signature formats with clear errors instead of panics.",
-    ],
-    tech: ["Rust", "CLI", "Hashing"],
-    links: [{ label: "Code", href: "https://github.com/Utopias187/File_hash_scanner" }],
-  },
-  {
-    title: "Task manager",
-    date: "Mar 2026",
-    summary: [
-      "A command-line task manager in C, split into separate CLI, storage and task modules. It initializes a task file, then adds and lists tasks.",
-    ],
-    tech: ["C", "Make", "CLI"],
-    links: [{ label: "Code", href: "https://github.com/Utopias187/task-management-system" }],
-  },
-  {
-    title: "NetCapRisk",
-    date: "Feb 2026",
-    summary: [
-      "Models end-to-end network throughput and flags the links that run out of headroom as traffic grows.",
-      "Takes command-line arguments, prints structured JSON for scripting, and is packaged as a reusable Python module.",
-    ],
-    tech: ["Python", "Networking", "CLI", "JSON"],
-    links: [{ label: "Code", href: "https://github.com/Utopias187/NetCapRisk" }],
-  },
-  {
     title: "E-commerce store",
-    date: "Feb 2026",
+    date: "Feb 2026, updated Dec 2026",
+    image: { src: "/projects/store.webp", alt: "Store front page with a search bar and three sample products" },
     summary: [
       "A full-stack store with accounts, product search, a cart, order history, an admin dashboard and Stripe checkout.",
       "The server works out every price itself and checks with Stripe before marking an order paid, so nobody can change what they owe from the browser. 62 automated tests cover the site and its documented API.",
@@ -150,6 +113,38 @@ export const projects = [
     ],
     tech: ["Python", "spaCy", "FastAPI", "Streamlit"],
     links: [{ label: "Code", href: "https://github.com/Utopias187/PII-Redaction-Redactify" }],
+  },
+]
+
+// Shown as a short list under the main projects.
+export const smallProjects = [
+  {
+    title: "Quantum portfolio optimizer",
+    date: "May 2026",
+    summary: "Picks a small set of assets with QAOA in Qiskit, then checks the answer against a brute-force search.",
+    tech: "Python, Qiskit",
+    href: "https://github.com/Utopias187/Quantum-portfolio-optimizer",
+  },
+  {
+    title: "File hash scanner",
+    date: "Apr 2026",
+    summary: "Hashes files and folders and matches them against a signature list.",
+    tech: "Rust",
+    href: "https://github.com/Utopias187/File_hash_scanner",
+  },
+  {
+    title: "Task manager",
+    date: "Mar 2026",
+    summary: "Adds and lists tasks from the command line, with separate CLI, storage and task modules.",
+    tech: "C",
+    href: "https://github.com/Utopias187/task-management-system",
+  },
+  {
+    title: "NetCapRisk",
+    date: "Feb 2026",
+    summary: "Models network throughput and flags the links that run out of room as traffic grows.",
+    tech: "Python",
+    href: "https://github.com/Utopias187/NetCapRisk",
   },
 ]
 

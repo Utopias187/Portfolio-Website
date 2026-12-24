@@ -10,10 +10,10 @@ computer science graduate.
 A single page with a short intro and a few numbers at a glance, then:
 
 - **About**: background, what I focus on, and where I'm based
-- **Work**: projects, newest first, led by [UtoFinance](https://utofinance.vercel.app), a budgeting
+- **Work**: four main projects, led by [UtoFinance](https://utofinance.vercel.app), a budgeting
   app with a Rust engine, and [UtoAegis](https://uto-aegis.vercel.app), a Windows
-  endpoint-security product in C#/.NET 10. Then a QAOA portfolio optimizer, a Rust file hash
-  scanner, a C task manager, a network capacity model, an e-commerce store, and a local PII redactor
+  endpoint-security product in C#/.NET 10. Then an e-commerce store, a local PII redactor, and
+  a short list of smaller projects
 - **Skills**: security, languages, frameworks, data, AI and quantum, foundations, and tools
 - **Experience**: education and work history
 - **How I work**: the steps I follow on a project
@@ -44,7 +44,8 @@ the layout:
 
 - **Add a project:** add an object to `projects` with `title`, `date`, `summary` (a list of
   paragraphs), `tech`, and `links`. Add `highlights` for a bullet list and `current: true`
-  for ongoing work.
+  for ongoing work, and `image` with a `src` and `alt` for a screenshot (1200 x 750, in
+  `public/projects/`). Smaller ones go in `smallProjects`.
 - **Everything else:** edit `intro`, `stats`, `about`, `skills`, `education`, `experience`,
   or `workflow`.
 - **Resume:** replace `public/resume.pdf` and `public/Francisco_Jaimes_Resume.pdf`.

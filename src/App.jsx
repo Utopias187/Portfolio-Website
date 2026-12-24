@@ -5,6 +5,7 @@ import {
   stats,
   about,
   projects,
+  smallProjects,
   skills,
   education,
   experience,
@@ -167,6 +168,17 @@ function Project({ project }) {
         <span className="font-mono text-xs text-stone-400">{project.date}</span>
       </div>
 
+      {project.image && (
+        <img
+          src={project.image.src}
+          alt={project.image.alt}
+          width="1200"
+          height="750"
+          className="mt-5 h-auto w-full max-w-[40rem] border border-stone-800"
+          loading="lazy"
+        />
+      )}
+
       <div className="mt-3 max-w-[40rem] space-y-3 leading-relaxed text-stone-300">
         {project.summary.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
@@ -198,6 +210,27 @@ function Project({ project }) {
         ))}
       </p>
     </li>
+  )
+}
+
+function SmallProjects() {
+  return (
+    <div className="mt-6 border-t border-stone-800 pt-8">
+      <h3 className="text-xl font-medium text-stone-100">Smaller projects</h3>
+      <ul className="mt-5 max-w-[40rem] space-y-5">
+        {smallProjects.map((project) => (
+          <li key={project.href} className="leading-relaxed text-stone-300">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+              <ExternalLink href={project.href}>{project.title} ↗</ExternalLink>
+              <span className="font-mono text-xs text-stone-400">
+                {project.tech} · {project.date}
+              </span>
+            </div>
+            <p className="mt-1">{project.summary}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
 
@@ -296,6 +329,7 @@ function App() {
                 <Project key={project.title} project={project} />
               ))}
             </ul>
+            <SmallProjects />
           </Section>
 
           <Section id="skills" label="Skills">
